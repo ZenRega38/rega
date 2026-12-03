@@ -134,6 +134,166 @@
             /* border: 2px solid var(--border-color); */
         }
 
+        /* --- Flip sticker: hover on desktop, tap on mobile --- */
+        .sticker-flip {
+            position: relative;
+            /* Definite width: container-type ignores content size, so the shrink-to-fit wrapper would collapse to 0 */
+            width: 400px;
+            max-width: 100%;
+            perspective: 1200px;
+            container-type: inline-size;
+            cursor: pointer;
+            outline: none;
+            --sticker-mask: url("data:image/webp;base64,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");
+        }
+
+        .sticker-inner {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+
+        @media (hover: hover) {
+            .sticker-flip:hover .sticker-inner {
+                transform: rotateY(180deg);
+            }
+        }
+
+        .sticker-flip.is-flipped .sticker-inner {
+            transform: rotateY(180deg);
+        }
+
+        .sticker-front {
+            display: block;
+            width: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .sticker-back {
+            position: absolute;
+            inset: 0;
+            /* Same off-white as the sticker paper, cut to the sticker's silhouette */
+            background: #fcfcfc;
+            -webkit-mask: var(--sticker-mask) center / 100% 100% no-repeat;
+            mask: var(--sticker-mask) center / 100% 100% no-repeat;
+            border-radius: 50%;
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            color: #18181b;
+            pointer-events: none;
+        }
+
+        @media (hover: hover) {
+            .sticker-flip:hover .sticker-back {
+                pointer-events: auto;
+            }
+        }
+
+        .sticker-flip.is-flipped .sticker-back {
+            pointer-events: auto;
+        }
+
+        .sticker-text {
+            position: absolute;
+            inset: 0;
+        }
+
+        /* Invisible floats traced from the sticker outline (polygons in % so they scale), so the text wraps inside it */
+        .sticker-shape {
+            width: 50%;
+            height: 100%;
+            shape-margin: 3cqw;
+        }
+
+        .sticker-shape-l {
+            float: left;
+            shape-outside: polygon(0% 0%, 100.0% 0%, 91.0% 2%, 72.2% 4%, 66.3% 6%, 61.1% 8%, 53.8% 10%, 49.4% 12%, 47.9% 14%, 46.0% 16%, 44.3% 18%, 42.3% 20%, 40.4% 22%, 39.5% 24%, 39.1% 26%, 39.1% 28%, 39.8% 30%, 41.4% 32%, 44.8% 34%, 46.9% 36%, 49.2% 38%, 52.1% 40%, 52.7% 42%, 54.4% 44%, 57.9% 46%, 58.2% 48%, 59.4% 50%, 61.1% 52%, 63.4% 54%, 66.3% 56%, 68.8% 58%, 70.7% 60%, 75.5% 62%, 64.4% 64%, 59.8% 66%, 58.6% 68%, 56.9% 70%, 56.3% 72%, 51.3% 74%, 43.9% 76%, 39.8% 78%, 34.9% 80%, 33.1% 82%, 33.9% 84%, 49.8% 86%, 49.4% 88%, 50.6% 90%, 58.6% 92%, 84.1% 94%, 85.8% 96%, 94.1% 98%, 100.0% 100%, 0% 100%);
+        }
+
+        .sticker-shape-r {
+            float: right;
+            shape-outside: polygon(100% 0%, 0.0% 0%, 18.8% 2%, 33.0% 4%, 36.6% 6%, 42.7% 8%, 47.3% 10%, 50.4% 12%, 52.9% 14%, 54.4% 16%, 55.4% 18%, 56.7% 20%, 57.5% 22%, 58.4% 24%, 60.2% 26%, 61.1% 28%, 61.3% 30%, 64.6% 32%, 65.5% 34%, 64.8% 36%, 52.5% 38%, 53.1% 40%, 52.7% 42%, 51.9% 44%, 50.4% 46%, 48.1% 48%, 45.0% 50%, 41.6% 52%, 41.0% 54%, 40.4% 56%, 52.5% 58%, 54.4% 60%, 55.9% 62%, 57.3% 64%, 58.8% 66%, 65.5% 68%, 72.4% 70%, 78.7% 72%, 85.1% 74%, 85.2% 76%, 82.8% 78%, 79.7% 80%, 63.6% 82%, 62.8% 84%, 57.1% 86%, 35.1% 88%, 33.9% 90%, 32.2% 92%, 29.9% 94%, 26.2% 96%, 0.0% 98%, 0.0% 100%, 100% 100%);
+        }
+
+        /* .sticker-back prefix so it beats the generic `.hero p` rule */
+        .sticker-back .sticker-credit {
+            width: auto;
+            margin: 0;
+            padding-top: 17cqw;
+            text-align: center;
+            font-size: 4.3cqw;
+            line-height: 1.35;
+            color: #3f3f46;
+        }
+
+        .sticker-credit strong {
+            color: #18181b;
+        }
+
+        .sticker-ig {
+            position: absolute;
+            /* Centered on the collar, the widest part of the sticker below the head */
+            top: 71%;
+            left: 56%;
+            transform: translate(-50%, -50%);
+            display: inline-flex;
+            align-items: center;
+            gap: 2cqw;
+            color: #18181b;
+            font-size: 4.6cqw;
+            font-weight: 600;
+            white-space: nowrap;
+            outline: none;
+        }
+
+        .sticker-ig svg {
+            width: 6cqw;
+            height: 6cqw;
+            flex-shrink: 0;
+        }
+
+        /* Underline that draws itself from left to right on hover */
+        .sticker-ig span {
+            position: relative;
+        }
+
+        .sticker-ig span::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -0.5cqw;
+            width: 100%;
+            height: 2px;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s ease;
+        }
+
+        .sticker-ig:hover span::after,
+        .sticker-ig:focus-visible span::after {
+            transform: scaleX(1);
+        }
+
+        /* No hover on touch screens, so keep the line visible to show it's a link */
+        @media (hover: none) {
+            .sticker-ig span::after {
+                transform: scaleX(1);
+            }
+        }
+
+        .sticker-flip:focus-visible .sticker-front {
+            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5));
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sticker-inner {
+                transition: none;
+            }
+        }
+
         .hero {
             height: 100vh;
             display: flex;
@@ -1134,6 +1294,30 @@
                 max-width: 200px;
                 /* Set a reasonable maximum width for the sticker (adjust as needed) */
             }
+
+            .sticker-flip {
+                width: 200px;
+            }
+
+            /* Small sticker on phones: bigger relative text and a tighter edge gap so it stays legible */
+            .sticker-back .sticker-credit {
+                padding-top: 15cqw;
+                font-size: 5cqw;
+                line-height: 1.25;
+            }
+
+            .sticker-shape {
+                shape-margin: 2cqw;
+            }
+
+            .sticker-ig {
+                top: 72%;
+                font-size: 5.4cqw;
+            }
+
+            .sticker-ig span::after {
+                height: 1px;
+            }
         }
 
         /* --- Interactive Resume Tabs Section --- */
@@ -2123,7 +2307,31 @@
         <div class="container2">
             <header id="home" class="hero reveal">
                 <div class="sticker-wrapper">
-                    <img src="assets/img/logo.webp" alt="Personal Sticker" class="sticker-image">
+                    <div class="sticker-flip" id="sticker-flip" tabindex="0"
+                        aria-label="Personal sticker, press Enter to flip and see who drew it">
+                        <div class="sticker-inner">
+                            <img src="assets/img/logo.webp" alt="Personal Sticker" class="sticker-image sticker-front">
+                            <div class="sticker-back">
+                                <div class="sticker-text">
+                                    <span class="sticker-shape sticker-shape-l" aria-hidden="true"></span>
+                                    <span class="sticker-shape sticker-shape-r" aria-hidden="true"></span>
+                                    <p class="sticker-credit">Handrawn by <strong>Olivia Fitri Romadhoni</strong> as
+                                        an unexpected gift for her English Teacher.</p>
+                                </div>
+                                <a class="sticker-ig" href="https://www.instagram.com/0lip.duck?lqvp=MXZ4a3VlcThvejFyNw=="
+                                    target="_blank" rel="noopener" aria-label="Visit her page on Instagram, Olivia Fitri Romadhoni">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <rect x="3" y="3" width="18" height="18" rx="5" fill="none"
+                                            stroke="currentColor" stroke-width="2" />
+                                        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor"
+                                            stroke-width="2" />
+                                        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+                                    </svg>
+                                    <span>Visit her page</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <h1>Hi, I'm Rega Rizkan Azizan, B.Eng.</h1>
                 <p>Computer Engineering graduate building AI for wildlife bioacoustics, UI/UX enthusiast, developer with
@@ -5355,6 +5563,24 @@
                 if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
                     toggleMenu();
                 }
+            });
+        })();
+
+        // Sticker flip: hover handles desktop (CSS), tap flips on touch screens, Enter/Space for keyboard
+        (function () {
+            const sticker = document.getElementById('sticker-flip');
+            if (!sticker) return;
+            const canHover = window.matchMedia('(hover: hover)');
+
+            sticker.addEventListener('click', (e) => {
+                if (e.target.closest('.sticker-ig') || canHover.matches) return;
+                sticker.classList.toggle('is-flipped');
+            });
+
+            sticker.addEventListener('keydown', (e) => {
+                if (e.target !== sticker || (e.key !== 'Enter' && e.key !== ' ')) return;
+                e.preventDefault();
+                sticker.classList.toggle('is-flipped');
             });
         })();
     </script>
