@@ -985,23 +985,15 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background-image: url('http://lionsroar.com/wp-content/uploads/2023/08/bamboo.jpg');
+            /* Tint painted in the same box as the photo, so no bright seam can show at the edges */
+            background-image: linear-gradient(rgba(15, 15, 18, 0.85), rgba(15, 15, 18, 0.85)),
+                url('assets/img/Zen-Bamboo.webp');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
             margin-top: 100px;
             margin-bottom: 80px;
             overflow: hidden;
-        }
-
-        .zen-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(15, 15, 18, 0.85);
-            z-index: 1;
         }
 
         .zen-content {
@@ -1560,6 +1552,24 @@
         /* Body scroll lock */
         body.menu-open {
             overflow: hidden;
+        }
+
+        /* Lenis smooth scroll */
+        html.lenis,
+        html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: clip;
         }
 
         @media (max-width: 768px) {
@@ -2282,12 +2292,13 @@
         }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
 </head>
 
 <body>
 
     <nav>
-        <div class="logo">REGA.</div>
+        <div class="logo" style="width: auto;">REGA.</div>
         <div class="nav-links">
             <a href="#home">Home</a>
             <a href="#resume">Experience</a>
@@ -2304,7 +2315,7 @@
     </nav>
 
     <!-- Full-screen Mobile Menu Overlay -->
-    <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay" data-lenis-prevent>
         <ul class="mobile-menu-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#resume">Experience</a></li>
@@ -2325,7 +2336,8 @@
                     <div class="sticker-flip" id="sticker-flip" tabindex="0"
                         aria-label="Personal sticker, press Enter to flip and see who drew it">
                         <div class="sticker-inner">
-                            <img src="assets/img/sticker.webp" alt="Personal Sticker" class="sticker-image sticker-front">
+                            <img src="assets/img/sticker.webp" alt="Personal Sticker"
+                                class="sticker-image sticker-front">
                             <div class="sticker-back">
                                 <div class="sticker-text">
                                     <p class="sticker-credit">
@@ -2335,8 +2347,9 @@
                                             Teacher.</span>
                                     </p>
                                 </div>
-                                <a class="sticker-ig" href="https://www.instagram.com/0lip.duck?lqvp=MXZ4a3VlcThvejFyNw=="
-                                    target="_blank" rel="noopener" aria-label="Visit her page on Instagram, Olivia Fitri Romadhoni">
+                                <a class="sticker-ig"
+                                    href="https://www.instagram.com/0lip.duck?lqvp=MXZ4a3VlcThvejFyNw==" target="_blank"
+                                    rel="noopener" aria-label="Visit her page on Instagram, Olivia Fitri Romadhoni">
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
                                         <rect x="3" y="3" width="18" height="18" rx="5" fill="none"
                                             stroke="currentColor" stroke-width="2" />
@@ -2372,6 +2385,13 @@
                                 alt="Edinburgh Preview" class="preview-img"><span class="preview-title">University of
                                 Edinburgh</span><span class="preview-domain">ed.ac.uk</span><span
                                 class="pointer-inner"></span></span></a> for the MSc Cognitive Science 26/27 program.
+                    Now accepted to the MSc Geospatial Data Science and AI 27/28 program at <a
+                        href="https://www.gla.ac.uk/" target="_blank" class="univ-link"><strong>University of
+                            Glasgow</strong><span class="univ-preview"><img
+                                src="https://image.thum.io/get/width/800/crop/1200/https://www.gla.ac.uk/"
+                                alt="Glasgow Preview" class="preview-img"><span class="preview-title">University of
+                                Glasgow</span><span class="preview-domain">gla.ac.uk</span><span
+                                class="pointer-inner"></span></span></a> with the Glasgow World Changer Scholarship.
                     Let's
                     build something great together.
                 </p>
@@ -3280,7 +3300,7 @@
                     <img src="assets/img/AI-in-Human-Animal-Communication.webp" alt="ALFANDA bioacoustics"
                         class="project-img">
                     <div class="project-info">
-                        <h3>ALFANDA: bioacoustic detection of proboscis monkey calls</h3>
+                        <h3>Automated Learning Framework for Acoustics Nasalis-larvatus Detection and Analysis (ALFANDA)</h3>
                         <p>A zero-training, cross-modal metric learning framework that classifies wild proboscis
                             monkey calls from Tarakan's mangroves into Casual, Territorial, and Warning types, reaching
                             72.97% accuracy versus 34.46% for an SVM baseline.</p>
@@ -3294,6 +3314,48 @@
                         </div>
                         <div class="visit-btn-container">
                             <span class="visit-btn">Read More &rarr;</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://interelij.com/" target="_blank" rel="noopener" class="project-card">
+                    <img src="assets/img/intereliJ.webp" alt="intereliJ app home page" class="project-img">
+                    <div class="project-info">
+                        <h3>intereliJ</h3>
+                        <p>A shared vault on Stellar for diaspora donors funding a mosque, church, temple or vihara
+                            back home. Donations sit in an escrow, each stage is released only after 2 of 3 stewards
+                            sign, and donors can object anonymously with a zero-knowledge proof. Built for the Stellar
+                            <strong>Build Your Bridge</strong> hackathon.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Stellar</span>
+                            <span class="tech-tag">Soroban</span>
+                            <span class="tech-tag">Zero-Knowledge</span>
+                            <span class="tech-tag">Next.js</span>
+                            <span class="tech-tag">Supabase</span>
+                        </div>
+                        <div class="visit-btn-container">
+                            <span class="visit-btn">Visit Website &rarr;</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://lunice.vercel.app/" target="_blank" rel="noopener" class="project-card">
+                    <img src="assets/img/Lunice.webp" alt="Lunice landing page" class="project-img">
+                    <div class="project-info">
+                        <h3>Lunice API</h3>
+                        <p>An x402 API on Stellar mainnet that answers "did the payment really land?". An agent sends a
+                            transaction hash and pays $0.01 in USDC, and Lunice reads the ledger and returns a receipt
+                            marked PAID, FAILED or NOT_FOUND. Built for the <strong>Wasit Labs</strong> mini agent
+                            program, passing 11 of 11 Wasit x402 checks.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">x402</span>
+                            <span class="tech-tag">Stellar</span>
+                            <span class="tech-tag">USDC</span>
+                            <span class="tech-tag">AI Agents</span>
+                            <span class="tech-tag">Node.js</span>
+                        </div>
+                        <div class="visit-btn-container">
+                            <span class="visit-btn">Visit Website &rarr;</span>
                         </div>
                     </div>
                 </a>
@@ -4188,7 +4250,7 @@
     </section>
 
     <!-- Lightbox -->
-    <div class="cert-lightbox" id="cert-lightbox" onclick="closeCertLightbox(event)">
+    <div class="cert-lightbox" id="cert-lightbox" data-lenis-prevent onclick="closeCertLightbox(event)">
         <button class="cert-lightbox-close" onclick="closeCertLightbox()" aria-label="Close">&times;</button>
         <div class="cert-lightbox-body">
             <div class="cert-lightbox-scroll" id="cert-lightbox-scroll">
@@ -4207,8 +4269,6 @@
     </section>
 
     <section id="zen-principle" class="reveal">
-        <div class="zen-overlay"></div>
-
         <div class="zen-content">
             <span class="zen-subtitle">MY PRINCIPLES</span>
             <h2 class="zen-title">Zen (禅)</h2>
@@ -4847,7 +4907,7 @@
                         if (gallerySection) {
                             // Angka 80 adalah jarak (offset) agar tidak tertutup navbar atas
                             const y = gallerySection.getBoundingClientRect().top + window.scrollY - 80;
-                            window.scrollTo({ top: y, behavior: 'smooth' });
+                            smoothScrollTo(y);
                         }
                     }, 50);
                 }
@@ -4876,7 +4936,7 @@
                         const gallerySection = document.getElementById('gallery');
                         if (gallerySection) {
                             const y = gallerySection.getBoundingClientRect().top + window.scrollY - 80;
-                            window.scrollTo({ top: y, behavior: 'smooth' });
+                            smoothScrollTo(y);
                         }
                     }, 50);
                 }
@@ -4941,7 +5001,7 @@
                         if (projectSection) {
                             // Scroll ke judul "Selected Projects"
                             const y = projectSection.getBoundingClientRect().top + window.scrollY - 80;
-                            window.scrollTo({ top: y, behavior: 'smooth' });
+                            smoothScrollTo(y);
                         }
                     }, 50);
                 }
@@ -5600,6 +5660,42 @@
                 sticker.classList.toggle('is-flipped');
             });
         })();
+
+        // Smooth, weighted scrolling (Lenis). Skipped for reduced motion; touch keeps native scrolling.
+        function smoothScrollTo(y) {
+            if (window.lenis) window.lenis.scrollTo(y);
+            else window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+
+        window.addEventListener('load', () => {
+            if (!window.Lenis || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const lenis = new window.Lenis({
+                duration: 1.15,
+                easing: (t) => 1 - Math.pow(1 - t, 4),
+                smoothWheel: true,
+                // Sideways swipes (publication carousel) stay native
+                virtualScroll: ({ deltaX, deltaY }) => Math.abs(deltaY) >= Math.abs(deltaX),
+            });
+            window.lenis = lenis;
+            const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+            requestAnimationFrame(raf);
+
+            document.querySelectorAll('a[href^="#"]').forEach((a) => {
+                const id = a.getAttribute('href');
+                if (id.length < 2) return;
+                a.addEventListener('click', (e) => {
+                    const target = document.querySelector(id);
+                    if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -80 }); }
+                });
+            });
+
+            // Pause while the mobile menu or the certificate lightbox locks the page
+            const syncLock = () => {
+                const locked = document.body.classList.contains('menu-open') || document.body.style.overflow === 'hidden';
+                locked ? lenis.stop() : lenis.start();
+            };
+            new MutationObserver(syncLock).observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
     </script>
 </body>
 
