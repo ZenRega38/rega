@@ -1,4 +1,3 @@
-/* Flipbook viewer for the resume and portfolio. Loaded on first click only. */
 .book-viewer {
     position: fixed;
     inset: 0;
@@ -117,7 +116,6 @@
     -webkit-user-drag: none;
 }
 
-/* Clickable areas over the PDF's own links */
 .book-link {
     position: absolute;
     z-index: 2;

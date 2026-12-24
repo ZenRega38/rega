@@ -13,48 +13,40 @@ import io
 import json
 import os
 
-import fitz  # PyMuPDF
+import fitz
 from PIL import Image, ImageChops, ImageStat
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# Text-heavy resume: sharper and smaller as a 16-colour lossless WebP.
-# Photo-heavy portfolio: lossy WebP.
 BOOKS = {
     'cv': {'width': 1275, 'text': True, 'quality': 82},
     'portfolio': {'width': 1100, 'text': False, 'quality': 78},
 }
 
-# Links larger than this share of the page (e.g. a whole photo linking to its credit)
-# would swallow the drag that turns the page, so they are left out.
 MAX_LINK_AREA = 0.15
-
 
 def render_page(page, width):
     zoom = width / page.rect.width
     pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
     return Image.open(io.BytesIO(pix.tobytes('png'))).convert('RGB')
 
-
 def save_page(img, path, cfg):
     if cfg['text']:
         quant = img.quantize(16, dither=Image.Dither.NONE).convert('RGB')
         err = sum(ImageStat.Stat(ImageChops.difference(img, quant)).mean) / 3
-        if err < 1.5:  # page is text and flat colour, the palette loses nothing visible
+        if err < 1.5:
             quant.save(path, 'WEBP', lossless=True, method=6)
             return
         img.save(path, 'WEBP', lossless=True, method=6)
     else:
         img.save(path, 'WEBP', quality=cfg['quality'], method=6)
 
-
 def merge_boxes(boxes):
-    """Joins the per-word/per-glyph boxes PDF tools emit for one link into one box per line."""
     merged = []
     for b in sorted(boxes, key=lambda r: (round(r.y0), r.x0)):
         for m in merged:
             same_line = abs(m.y0 - b.y0) < 2 and abs(m.y1 - b.y1) < 2
-            if same_line and b.x0 <= m.x1 + max(4, m.height):  # word gaps are about one line height or less
+            if same_line and b.x0 <= m.x1 + max(4, m.height):
                 m |= b
                 break
             if m.contains(b):
@@ -62,7 +54,6 @@ def merge_boxes(boxes):
         else:
             merged.append(fitz.Rect(b))
     return merged
-
 
 def page_links(page):
     by_uri = {}
@@ -85,7 +76,6 @@ def page_links(page):
             out.append([pct(r.x0, page.rect.width), pct(r.y0, page.rect.height),
                         pct(r.width, page.rect.width), pct(r.height, page.rect.height), uri])
     return out, skipped
-
 
 def build(book, pdf_path):
     cfg = BOOKS[book]
@@ -114,7 +104,6 @@ def build(book, pdf_path):
     pdf_bytes = os.path.getsize(pdf_path)
     size = f'{pdf_bytes / 1048576:.0f} MB' if pdf_bytes >= 1048576 else f'{pdf_bytes // 1024} KB'
     print(f'  data-pages="{doc.page_count}" data-ratio="{first.width / first.height:.4f}" data-size="{size}"')
-
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

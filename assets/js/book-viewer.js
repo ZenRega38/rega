@@ -1,14 +1,11 @@
-/* Flipbook viewer for the resume and portfolio (StPageFlip).
-   index.html loads this file, its CSS and the library on the first click only,
-   and inside a book only the pages around the open spread are fetched. */
 (function () {
     const FLIP_SRC = 'https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js';
-    const AHEAD = 4;  // pages fetched past the open spread
-    const BEHIND = 2; // pages kept fetched before it
+    const AHEAD = 4;
+    const BEHIND = 2;
 
     let flipLib = null;
     const linkCache = {};
-    // Web links from the PDF (tools/build_books.py), as [left, top, width, height, url] in % of the page
+
     function loadLinks(dir) {
         if (!linkCache[dir]) {
             linkCache[dir] = fetch(dir + '/links.json')
@@ -89,7 +86,6 @@
         stage.innerHTML = '<p class="book-status">' + html + '</p>';
     }
 
-    // Two pages side by side when they stay large enough, otherwise one page (phones, portrait tablets)
     function layout() {
         const cs = getComputedStyle(stage);
         const availW = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
@@ -169,7 +165,7 @@
             flippingTime: 800,
             startPage: Math.min(startPage, book.pages - 1),
         });
-        // One page wide in single mode, so the book's height follows the page and not the screen width
+
         host.style.maxWidth = (twoUp ? 2 * w : w) + 'px';
         flip.loadFromHTML(host.querySelectorAll('.book-page'));
 
