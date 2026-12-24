@@ -741,6 +741,21 @@
             margin-top: 5px;
         }
 
+        /* One line on desktop, three short lines on phones */
+        .footer-brand br {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .footer-brand br {
+                display: inline;
+            }
+
+            .footer-brand span {
+                line-height: 1.9;
+            }
+        }
+
         .copyright-text {
             font-size: 0.8rem;
             color: #52525b;
@@ -1092,13 +1107,16 @@
 
         .dots-container {
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
             gap: 10px;
             margin-top: -10px;
             margin-bottom: 20px;
+            padding: 0 24px;
         }
 
         .dot {
+            flex-shrink: 0;
             width: 10px;
             height: 10px;
             border-radius: 50%;
@@ -1118,6 +1136,15 @@
         }
 
         @media (max-width: 550px) {
+            .dots-container {
+                gap: 7px;
+            }
+
+            .dot {
+                width: 7px;
+                height: 7px;
+            }
+
             .left-btn {
                 left: 10px;
             }
@@ -1585,6 +1612,21 @@
                 flex-direction: column;
                 gap: 5px;
             }
+
+            /* Phones show the three latest roles until "See more" */
+            #pane-experience:not(.show-all) .timeline-item:nth-child(n+4) {
+                display: none;
+            }
+
+            #pane-experience .exp-toggle-wrapper {
+                display: flex;
+            }
+        }
+
+        .exp-toggle-wrapper {
+            display: none;
+            justify-content: center;
+            margin-top: 30px;
         }
 
         /* --- University Preview Tooltip --- */
@@ -2514,6 +2556,9 @@
                                         representative.</p>
                                 </div>
                             </div>
+                        </div>
+                        <div class="exp-toggle-wrapper">
+                            <a href="#" class="cert-link" id="exp-toggle-btn">See more &rarr;</a>
                         </div>
                     </div>
 
@@ -4325,17 +4370,23 @@
                 <div class="link-group">
                     <a href="https://wa.me/6282251947241">Contact Me</a>
                     <a href="mailto:regarizz@gmail.com">Write Email</a>
-                    <a href="https://drive.google.com/file/d/14MdEnX1hqDu9Z-x8iuQWkihZBzFWmxQF/view?usp=sharing"
-                        target="_blank">My Resume</a>
-                    <a href="https://drive.google.com/file/d/1DrJB7yQ6z_RO1PxYZ7bLTWKOBC0VgMyV/view?usp=sharing"
-                        target="_blank">My Portfolio</a>
+                    <a href="https://drive.google.com/file/d/1G6L6f8foqIrAyseakB9bfAw3119fa5kJ/view?usp=sharing"
+                        target="_blank" data-book="cv" data-pages="4" data-ratio="0.7727" data-title="Resume"
+                        data-size="206 KB"
+                        data-download="https://drive.usercontent.google.com/download?id=1G6L6f8foqIrAyseakB9bfAw3119fa5kJ&amp;export=download&amp;confirm=t">My
+                        Resume</a>
+                    <a href="https://drive.google.com/file/d/1NidcC2R2zDlvLwAYz6gPCFeOhoRyaHLq/view?usp=sharing"
+                        target="_blank" data-book="portfolio" data-pages="52" data-ratio="0.7062" data-title="Portfolio"
+                        data-size="79 MB"
+                        data-download="https://drive.usercontent.google.com/download?id=1NidcC2R2zDlvLwAYz6gPCFeOhoRyaHLq&amp;export=download&amp;confirm=t">My
+                        Portfolio</a>
                 </div>
             </div>
         </div>
 
         <div class="footer-bottom">
             <div class="footer-brand">
-                <span>COMPUTER ENGINEERING GRADUATE BUILDING AI FOR WILDLIFE BIOACOUSTICS</span>
+                <span>COMPUTER ENGINEERING GRADUATE<br> BUILDING AI<br> FOR WILDLIFE BIOACOUSTICS</span>
             </div>
             <p class="copyright-text">Rega Rizkan Azizan, B.Eng. © 2026. All rights reserved.</p>
         </div>
@@ -5660,6 +5711,54 @@
                 if (e.target !== sticker || (e.key !== 'Enter' && e.key !== ' ')) return;
                 e.preventDefault();
                 sticker.classList.toggle('is-flipped');
+            });
+        })();
+
+        // Experience on phones: three latest roles, the rest behind "See more"
+        (function () {
+            const pane = document.getElementById('pane-experience');
+            const btn = document.getElementById('exp-toggle-btn');
+            if (!pane || !btn) return;
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const expand = !pane.classList.contains('show-all');
+                pane.classList.toggle('show-all', expand);
+                btn.innerHTML = expand ? '&larr; See less' : 'See more &rarr;';
+                if (expand) {
+                    pane.querySelectorAll('.timeline-item:nth-child(n+4)').forEach((item) => {
+                        item.style.animation = 'none';
+                        void item.offsetWidth;
+                        item.style.animation = 'slideUpFade 0.6s ease forwards';
+                    });
+                } else {
+                    const section = document.getElementById('resume');
+                    smoothScrollTo(section.getBoundingClientRect().top + window.scrollY - 80);
+                }
+            });
+        })();
+
+        // Resume and portfolio open as flipbooks. The viewer, its CSS and the page-flip library load on the
+        // first click only; Ctrl/Cmd-click still opens the PDF, and so does any load failure.
+        (function () {
+            let viewerReady = null;
+            const load = (el) => new Promise((resolve, reject) => {
+                el.onload = resolve;
+                el.onerror = reject;
+                document.head.appendChild(el);
+            });
+            document.querySelectorAll('a[data-book]').forEach((link) => {
+                link.addEventListener('click', (e) => {
+                    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                    e.preventDefault();
+                    if (!viewerReady) {
+                        const css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'assets/css/book-viewer.css' });
+                        const js = Object.assign(document.createElement('script'), { src: 'assets/js/book-viewer.js' });
+                        viewerReady = Promise.all([load(css), load(js)]);
+                    }
+                    viewerReady
+                        .then(() => window.openBook(link))
+                        .catch(() => { viewerReady = null; window.open(link.href, '_blank', 'noopener'); });
+                });
             });
         })();
 
